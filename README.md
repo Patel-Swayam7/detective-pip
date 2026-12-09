@@ -1,6 +1,6 @@
 # Detective Pip
 
-**Live app:** https://detective007.streamlit.app/
+**Live app:** https://detective-pip.streamlit.app/
 
 Pick a classroom example, keep or edit the request, and click **Run my buddy**. Pip reads the example, runs its tests, and explains what the real test results mean in plain language. If the app has been asleep, click "Yes, get this app back up!" and wait about a minute.
 
@@ -98,7 +98,7 @@ python -m pytest -q checks/       # my checks: all should pass
 
 ## Model and deployment
 
-- Model: `gemini-2.5-flash` through the Gemini Developer API free tier (`google-genai` SDK). No paid billing.
+- Model: `gemini-3.5-flash` through the Gemini Developer API free tier (`google-genai` SDK). No paid billing. The saved replays and the report's check records were recorded with `gemini-2.5-flash`; Google stopped serving that model to newly created API keys, so the redeployed app sets `GEMINI_MODEL = "gemini-3.5-flash"` in Secrets (no code change).
 - Hosting: Streamlit Community Cloud, public app.
 - The API key lives only in the app's Secrets settings and is read on the server with `st.secrets`. Visitors never need a key.
 - To test the outage behavior, add `FORCE_MODEL_OUTAGE = "true"` to the secrets. The app then shows an error and points to the saved replay instead of pretending a run happened.
