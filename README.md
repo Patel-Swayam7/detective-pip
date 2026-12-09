@@ -98,7 +98,7 @@ python -m pytest -q checks/       # my checks: all should pass
 
 ## Model and deployment
 
-- Model: `gemini-3.5-flash` through the Gemini Developer API free tier (`google-genai` SDK). No paid billing. The saved replays and the report's check records were recorded with `gemini-2.5-flash`; Google stopped serving that model to newly created API keys, so the redeployed app sets `GEMINI_MODEL = "gemini-3.5-flash"` in Secrets (no code change).
+- Model: `gemini-3.5-flash` on the Gemini Developer API free tier (`google-genai` SDK), no paid billing. The saved replays were recorded with `gemini-2.5-flash`. Google doesn't give that model to new API keys anymore, so when we redeployed we switched the model in Secrets. No code changed.
 - Hosting: Streamlit Community Cloud, public app.
 - The API key lives only in the app's Secrets settings and is read on the server with `st.secrets`. Visitors never need a key.
 - To test the outage behavior, add `FORCE_MODEL_OUTAGE = "true"` to the secrets. The app then shows an error and points to the saved replay instead of pretending a run happened.
